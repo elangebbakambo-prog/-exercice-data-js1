@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap");
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 3rem;
+}
+
+#target {
+  display: inline-flex;
+  position: relative;
+  perspective: 800px;
+}
+
+/* Lettres */
+#target span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-40px) translateZ(150px);
+  animation: letterIn 0.4s ease-out forwards;
+}
+
+@keyframes letterIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) translateZ(150px);
+  }
+  70% {
+    transform: translateY(5px) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+/* Disparition du mot */
+#target.fade-out span {
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* Curseur machine à écrire */
+#target::after {
+  content: "";
+  width: 5px;
+  height: 3rem;
+  background: black;
+  margin-left: 6px;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
